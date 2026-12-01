@@ -116,22 +116,26 @@ function LanguageSlider() {
         >
           {languageCards.map((language) => (
             <article
-              className="group w-[min(82vw,330px)] shrink-0 snap-start rounded-2xl border border-[#dfe3e8] bg-white shadow-[0_8px_22px_rgb(23_35_58_/_10%)] transition duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#e83e33] hover:shadow-[0_18px_32px_rgb(23_35_58_/_18%)] active:scale-[0.99] motion-reduce:transform-none sm:w-[330px]"
+              className="group flex h-full w-[min(82vw,330px)] shrink-0 snap-start flex-col rounded-2xl border border-[#dfe3e8] bg-white shadow-[0_8px_22px_rgb(23_35_58_/_10%)] transition duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:border-[#e83e33] hover:shadow-[0_18px_32px_rgb(23_35_58_/_18%)] active:scale-[0.99] motion-reduce:transform-none sm:w-[330px]"
               data-language-card
               key={language.slug}
             >
-              <div className="relative overflow-hidden rounded-t-2xl bg-[#eef2f5]">
-                <img
-                  className="block h-auto w-full rounded-t-2xl"
-                  src={language.backgroundImage}
-                  alt=""
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute inset-0 rounded-t-2xl bg-gradient-to-t from-[#071026]/35 via-transparent to-white/10"
-                  aria-hidden="true"
-                />
-                <span className="absolute bottom-[-28px] left-5 z-20 grid h-20 w-20 place-items-center overflow-hidden rounded-full border-4 border-white bg-white p-2 shadow-[0_5px_12px_rgb(23_35_58_/_20%)] transition duration-300 group-hover:rotate-3 group-hover:scale-110">
+              <div className="relative">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-[#eef2f5]">
+                  <img
+                    className="absolute inset-0 h-full w-full object-cover"
+                    src={language.backgroundImage}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="absolute inset-0 rounded-t-2xl bg-gradient-to-t from-[#071026]/35 via-transparent to-white/10"
+                    aria-hidden="true"
+                  />
+                </div>
+                <span
+                  className="absolute bottom-[-28px] left-5 z-20 grid h-20 w-20 place-items-center overflow-hidden rounded-full border-4 border-white bg-white p-2 shadow-[0_5px_12px_rgb(23_35_58_/_20%)] transition duration-300 group-hover:rotate-3 group-hover:scale-110"
+                >
                   <img
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
                     src={language.flag}
@@ -139,13 +143,13 @@ function LanguageSlider() {
                   />
                 </span>
               </div>
-              <div className="p-5 pt-7">
+              <div className="flex flex-1 flex-col p-5 pt-7">
                 <h3 className="text-2xl font-bold text-[#071026] transition-colors duration-300 group-hover:text-[#e83e33]">{language.name}</h3>
                 <p className="mt-3 min-h-[54px] text-base leading-[1.45] text-[#526174]">
                   {language.description}
                 </p>
                 <NavLink
-                  className="mt-5 flex items-center justify-center rounded-lg bg-[#06244c] px-4 py-3 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#e83e33] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e83e33]"
+                  className="mt-auto flex items-center justify-center rounded-lg bg-[#06244c] px-4 py-3 text-base font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#e83e33] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e83e33]"
                   to={`/idiomas/${language.slug}`}
                 >
                   Ver programa

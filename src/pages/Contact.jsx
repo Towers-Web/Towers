@@ -31,6 +31,7 @@ function Contact() {
         name: form.name,
         email: form.email,
         phone: form.whatsapp,
+        language: form.language,
         className: params.get('class') || `Clase gratuita de ${form.language}`,
         source: params.get('source') || location.pathname,
         goal: form.goal,

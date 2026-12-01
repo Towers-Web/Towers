@@ -33,6 +33,7 @@ create table if not exists public.free_class_tokens (
 );
 
 create index if not exists free_class_tokens_lead_idx on public.free_class_tokens (lead_id);
+alter table public.free_class_tokens add column if not exists language text;
 alter table public.free_class_leads enable row level security;
 alter table public.free_class_tokens enable row level security;
 revoke all on public.free_class_leads, public.free_class_tokens from anon, authenticated;
@@ -60,3 +61,21 @@ $$;
 
 revoke all on function public.consume_free_class_token(text) from public, anon, authenticated;
 grant execute on function public.consume_free_class_token(text) to service_role;
+
+create or replace function public.redeem_free_class_token(p_token_hash text)
+returns jsonb
+language sql
+security definer
+set search_path = pg_catalog, public
+as $$
+  update public.free_class_tokens as token
+     set used_at = now()
+   where token.token_hash = p_token_hash
+     and token.used_at is null
+     and token.revoked_at is null
+     and token.expires_at > now()
+  returning jsonb_build_object('language', token.language);
+$$;
+
+revoke all on function public.redeem_free_class_token(text) from public, anon, authenticated;
+grant execute on function public.redeem_free_class_token(text) to service_role;

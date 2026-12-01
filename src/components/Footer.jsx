@@ -44,6 +44,11 @@ function Footer() {
                 alt="Ministerio de Educación Nacional"
               />
             </div>
+            <img
+              className="mt-4 h-auto w-[170px] object-contain"
+              src="/images/brand/mineducacion-wordmark.png"
+              alt="Logo Educación"
+            />
             <p className="mt-9 max-w-[440px] text-lg leading-[1.65]">
               Centro educativo y cultural dedicado a la enseñanza de idiomas
               como inglés, francés, alemán y portugués, mediante experiencias

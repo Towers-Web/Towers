@@ -317,14 +317,8 @@ body {
 .free-class-eyebrow { color: #e83e33; font-size: .72rem; font-weight: 900; letter-spacing: .12em; margin: 0; }
 .free-class-hero h1 { color: #101820; font-size: clamp(2.4rem, 5vw, 4.25rem); font-weight: 850; letter-spacing: -.06em; line-height: .98; margin: .5rem 0 1rem; }
 .free-class-lead { color: #294d78; font-size: clamp(.95rem, 1.5vw, 1.1rem); margin: 0 0 2rem; }
-.free-class-video { aspect-ratio: 2.2 / 1; border-radius: 2rem; box-shadow: 0 20px 50px rgb(15 31 51 / 18%); isolation: isolate; overflow: hidden; position: relative; }
-.free-class-video img { height: 100%; object-fit: cover; object-position: center 38%; width: 100%; }
-.free-class-video__veil { background: linear-gradient(90deg, rgb(8 24 48 / 52%), rgb(118 34 39 / 38%)); inset: 0; position: absolute; }
-.free-class-video__play { align-items: center; background: #fff; border: 0; border-radius: 50%; color: #17191c; cursor: pointer; display: grid; height: 5rem; left: 50%; padding-left: .35rem; place-items: center; position: absolute; top: 50%; transform: translate(-50%, -50%); transition: transform .2s, box-shadow .2s; width: 5rem; }
-.free-class-video__play:hover { box-shadow: 0 8px 20px rgb(0 0 0 / 25%); transform: translate(-50%, -50%) scale(1.05); }
-.free-class-video__controls { align-items: center; bottom: 1.2rem; color: #fff; display: flex; font-size: .72rem; gap: .75rem; left: 1.5rem; position: absolute; right: 1.5rem; }
-.free-class-video__progress { background: rgb(255 255 255 / 55%); border-radius: 99px; height: 4px; width: 30%; }
-.free-class-video__progress span { background: #fff; border-radius: inherit; display: block; height: 100%; width: 78%; }
+.free-class-video { aspect-ratio: 16 / 9; border-radius: 2rem; box-shadow: 0 20px 50px rgb(15 31 51 / 18%); isolation: isolate; overflow: hidden; position: relative; }
+.free-class-video iframe { border: 0; display: block; height: 100%; width: 100%; }
 .free-class-goals { padding: clamp(3.5rem, 7vw, 6rem) 6%; }
 .free-class-goals h2 { color: #101820; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 850; letter-spacing: -.055em; line-height: 1; margin: 0; }
 .free-class-section-lead { color: #294d78; font-size: .95rem; margin: .6rem 0 1.5rem; }
@@ -350,7 +344,7 @@ body {
 @media (max-width: 700px) {
   .free-class-intro__hero-grid, .free-class-intro__cards { grid-template-columns: 1fr; }
   .free-class-intro__video { max-width: 520px; }
-  .free-class-video { aspect-ratio: 1.35 / 1; border-radius: 1.25rem; }
+  .free-class-video { border-radius: 1.25rem; }
   .free-class-goals__grid { grid-template-columns: 1fr; }
   .free-class-goal { min-height: 125px; }
 }

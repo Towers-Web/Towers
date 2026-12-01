@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
-import { BookOpen, MessageCircle, Play, Star } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { BookOpen, MessageCircle, Star } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import { redeemFreeClass } from '../lib/freeClass'
+import { getYouTubeEmbedUrl } from '../lib/campaignVideo'
 
 const learningGoals = [
   {
@@ -26,6 +27,7 @@ const learningGoals = [
 function FreeClass() {
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token')
+  const redemption = useRef(null)
   const [state, setState] = useState(() => token
     ? { status: 'loading', content: '', error: '' }
     : { status: 'error', content: '', error: 'El enlace no contiene un código de acceso.' })
@@ -33,11 +35,14 @@ function FreeClass() {
   useEffect(() => {
     let active = true
     if (!token) return () => { active = false }
-    redeemFreeClass(token)
-      .then(({ content }) => {
+    if (redemption.current?.token !== token) {
+      redemption.current = { token, promise: redeemFreeClass(token) }
+    }
+    redemption.current.promise
+      .then(({ content, language, videoUrl }) => {
         if (active) {
           window.history.replaceState({}, '', '/clase-gratis')
-          setState({ status: 'ready', content, error: '' })
+          setState({ status: 'ready', content, language, embedUrl: getYouTubeEmbedUrl(videoUrl), error: '' })
         }
       })
       .catch((error) => { if (active) setState({ status: 'error', content: '', error: error.message }) })
@@ -54,21 +59,21 @@ function FreeClass() {
         <section className="free-class-hero">
           <div className="mx-auto max-w-[1320px]">
             <p className="free-class-eyebrow">TOWERS</p>
-            <h1>Clase introductoria</h1>
+            <h1>{state.language ? `Clase introductoria de ${state.language}` : 'Clase introductoria'}</h1>
             <p className="free-class-lead">Conoce una experiencia de aprendizaje basada en práctica e interacción.</p>
 
-            <div className="free-class-video" role="img" aria-label="Vista previa de la clase introductoria">
-              <img src="/images/teachers/no-photo.webp" alt="" />
-              <div className="free-class-video__veil" aria-hidden="true" />
-              <button className="free-class-video__play" type="button" aria-label="Reproducir vista previa">
-                <Play fill="currentColor" size={30} aria-hidden="true" />
-              </button>
-              <div className="free-class-video__controls" aria-hidden="true">
-                <span className="free-class-video__progress"><span /></span>
-                <span>5:23</span>
-                <span className="ml-auto">15:45</span>
+            {state.embedUrl ? (
+              <div className="free-class-video">
+                <iframe
+                  src={state.embedUrl}
+                  title={`Video de la clase de ${state.language}`}
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
               </div>
-            </div>
+            ) : state.language || !state.content ? (
+              <p role="status">El video de esta clase todavía no está disponible.</p>
+            ) : null}
           </div>
         </section>
 
@@ -86,10 +91,12 @@ function FreeClass() {
                 </article>
               ))}
             </div>
-            <details className="free-class-details">
-              <summary>Ver el contenido de tu clase</summary>
-              <div className="free-class-content__body">{state.content}</div>
-            </details>
+            {state.content && (
+              <details className="free-class-details">
+                <summary>Ver el contenido de tu clase</summary>
+                <div className="free-class-content__body">{state.content}</div>
+              </details>
+            )}
           </div>
         </section>
 
