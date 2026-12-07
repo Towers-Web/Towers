@@ -67,6 +67,7 @@ function FreeClass() {
                 <iframe
                   src={state.embedUrl}
                   title={`Video de la clase de ${state.language}`}
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allow="encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
                 />
