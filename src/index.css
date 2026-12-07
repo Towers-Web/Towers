@@ -2066,6 +2066,7 @@ html,
 }
 
 .methodology-intro__video-player {
+  border: 0;
   display: block;
   height: 100%;
   object-fit: cover;

@@ -112,16 +112,14 @@ function Experience() {
               </p>
             </div>
             <div className="methodology-intro__video">
-              <video
+              <iframe
                 className="methodology-intro__video-player"
-                src="https://pmffhsiptlgaubiytdnn.supabase.co/storage/v1/object/public/Videos/experiencia.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                aria-label="Video de la experiencia de aprendizaje en Towers"
-              >
-                Tu navegador no permite reproducir videos.
-              </video>
+                src="https://www.youtube.com/embed/BK4HDQucv4A?si=nMxYI5bUv85Ib0CY"
+                title="Video de la experiencia de aprendizaje en Towers"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
         </section>

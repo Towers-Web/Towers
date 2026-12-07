@@ -35,16 +35,14 @@ function ClassExperience() {
           ))}
         </div>
         <div className="methodology-intro__video mt-8 h-[360px] sm:h-[480px] lg:h-[560px]">
-          <video
+          <iframe
             className="methodology-intro__video-player"
-            src="https://pmffhsiptlgaubiytdnn.supabase.co/storage/v1/object/public/Videos/1920_modali.mp4"
-            controls
-            playsInline
-            preload="metadata"
-            aria-label="Video sobre las modalidades de aprendizaje en Towers"
-          >
-            Tu navegador no permite reproducir videos.
-          </video>
+            src="https://www.youtube.com/embed/EK0EqlDex5c?si=RjF06_UWaRf6l5Mr"
+            title="Video sobre las modalidades de aprendizaje en Towers"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
         <Link
           className="mx-auto mt-8 flex max-w-[480px] items-center justify-center rounded-xl bg-[#f33d34] px-5 py-3.5 text-base font-bold text-white transition hover:bg-[#df3029]"
