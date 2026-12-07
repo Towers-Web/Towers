@@ -75,8 +75,8 @@ function Methodology() {
               </div>
               <img
                 className="methodology-hero-image"
-                src="/images/classroom/DSC06743.webp"
-                alt="Docente y estudiantes interactuando durante una clase de idiomas"
+                src="/images/community/student-writing.jpg"
+                alt="Estudiante escribiendo y practicando durante una clase de idiomas"
               />
             </div>
           </div>

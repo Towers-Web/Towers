@@ -3,10 +3,10 @@ import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 
 const communityPhotos = [
-  ['DSC06718.webp', 'Estudiantes participando en una clase de inglés'],
-  ['DSC06720.webp', 'Estudiantes compartiendo una actividad de aprendizaje'],
-  ['DSC06733.webp', 'Grupo practicando inglés en el aula'],
-  ['DSC06802.webp', 'Estudiantes conversando durante la clase'],
+  ['teacher-led-class.jpg', 'Docente y estudiantes compartiendo una clase de inglés'],
+  ['students-learning-together.jpg', 'Estudiantes aprendiendo juntos en el aula'],
+  ['student-writing.jpg', 'Estudiante escribiendo durante una actividad de clase'],
+  ['workbook-practice.jpg', 'Estudiante practicando inglés con su libro'],
 ]
 
 const communityMoments = [
@@ -33,7 +33,7 @@ function Community() {
               </div>
               <div className="community-hero__image">
                 <img
-                  src="/images/classroom/DSC06803.webp"
+                  src="/images/community/small-group-class.jpg"
                   alt="Docente y estudiantes participando en una clase de Towers"
                   fetchPriority="high"
                 />
