@@ -402,7 +402,15 @@ function LanguageTemplate() {
               <AnimatedText>Conoce quién va a acompañar tu aprendizaje</AnimatedText>
             </h2>
 
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={`mt-10 grid gap-6 ${
+                languageTeachers.length === 1
+                  ? 'mx-auto w-full max-w-[380px] grid-cols-1'
+                  : languageTeachers.length === 2
+                    ? 'mx-auto w-full max-w-[780px] md:grid-cols-2'
+                    : 'md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
               {languageTeachers.length > 0 ? languageTeachers.map((teacher) => (
                 <TeacherCard key={teacher.id} teacher={teacher} />
               )) : (

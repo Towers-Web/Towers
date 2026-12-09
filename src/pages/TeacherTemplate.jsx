@@ -84,8 +84,8 @@ function TeacherTemplate() {
             <div className="teacher-profile-story__image group relative min-h-[320px] overflow-hidden rounded-[2rem] bg-[#17233a] sm:min-h-[440px] lg:min-h-[560px]">
               <img
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src="/images/teachers/no-photo.webp"
-                alt="Imagen de perfil docente pendiente"
+                src={teacher.photo}
+                alt={`Foto de ${teacher.name}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" aria-hidden="true" />
               <p className="absolute inset-x-5 bottom-6 text-center text-3xl font-extrabold italic leading-tight text-white drop-shadow-lg sm:inset-x-8 sm:bottom-8 sm:text-5xl">
