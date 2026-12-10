@@ -5,5 +5,43 @@
     "build": "pnpm build",
     "output_directory": "dist"
   },
-  "spa_fallback": "/index.html"
+  "spa_fallback": "/index.html",
+  "routes": {
+    "/index": {
+      "status": 301,
+      "to": "/"
+    },
+    "/index.html": {
+      "status": 301,
+      "to": "/"
+    },
+    "/about.html": {
+      "status": 301,
+      "to": "/nosotros"
+    },
+    "/contact.html": {
+      "status": 301,
+      "to": "/contacto"
+    },
+    "/course.html": {
+      "status": 301,
+      "to": "/idiomas"
+    },
+    "/instructor.html": {
+      "status": 301,
+      "to": "/idiomas"
+    },
+    "/language.html": {
+      "status": 301,
+      "to": "/idiomas"
+    },
+    "/test.html": {
+      "status": 301,
+      "to": "/prueba-de-nivel"
+    },
+    "/files/POLI%CC%81TICA%20DE%20PRIVACIDAD%20TOWERS.pdf": {
+      "status": 301,
+      "to": "/politica-de-privacidad"
+    }
+  }
 }
