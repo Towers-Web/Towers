@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -28,6 +28,11 @@ import DashboardLayout from './components/DashboardLayout'
 import ScrollReveal from './components/ScrollReveal'
 
 const COOKIE_CONSENT_KEY = 'towers-cookie-consent'
+
+function LegacyRoute({ to }) {
+  const { search, hash } = useLocation()
+  return <Navigate to={{ pathname: to, search, hash }} replace />
+}
 
 function CookieConsent() {
   const [visible, setVisible] = useState(false)
@@ -81,6 +86,10 @@ function App() {
       <CookieConsent />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/index" element={<LegacyRoute to="/" />} />
+        <Route path="/index.html" element={<LegacyRoute to="/" />} />
+        <Route path="/test" element={<LegacyRoute to="/prueba-de-nivel" />} />
+        <Route path="/test.html" element={<LegacyRoute to="/prueba-de-nivel" />} />
         <Route path="/idiomas" element={<Languages />} />
         <Route path="/idiomas/:language" element={<LanguageTemplate />} />
         <Route path="/docentes/:id" element={<TeacherTemplate />} />

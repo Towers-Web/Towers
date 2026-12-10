@@ -7,14 +7,6 @@
   },
   "spa_fallback": "/index.html",
   "routes": {
-    "/index": {
-      "status": 301,
-      "to": "/"
-    },
-    "/index.html": {
-      "status": 301,
-      "to": "/"
-    },
     "/about.html": {
       "status": 301,
       "to": "/nosotros"
@@ -34,10 +26,6 @@
     "/language.html": {
       "status": 301,
       "to": "/idiomas"
-    },
-    "/test.html": {
-      "status": 301,
-      "to": "/prueba-de-nivel"
     },
     "/files/POLI%CC%81TICA%20DE%20PRIVACIDAD%20TOWERS.pdf": {
       "status": 301,
