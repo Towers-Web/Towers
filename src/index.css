@@ -2048,7 +2048,7 @@ html,
 
 .methodology-intro__video {
   animation: methodology-image-in 900ms 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  aspect-ratio: 2.2 / 1;
+  aspect-ratio: 16 / 9;
   border-radius: 2rem;
   box-shadow: 0 20px 50px rgb(15 31 51 / 18%);
   isolation: isolate;
