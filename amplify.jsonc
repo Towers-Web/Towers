@@ -39,10 +39,6 @@
       "status": 301,
       "to": "/prueba-de-nivel"
     },
-    "/files/POLÍTICA DE PRIVACIDAD TOWERS.pdf": {
-      "status": 301,
-      "to": "/politica-de-privacidad"
-    },
     "/files/POLI%CC%81TICA%20DE%20PRIVACIDAD%20TOWERS.pdf": {
       "status": 301,
       "to": "/politica-de-privacidad"
