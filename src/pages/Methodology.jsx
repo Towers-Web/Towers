@@ -4,7 +4,6 @@ import {
   GraduationCap,
   MapPin,
   MessageCircle,
-  Play,
   Plane,
   UsersRound,
 } from 'lucide-react'
@@ -96,24 +95,15 @@ function Methodology() {
               </p>
             </div>
 
-            <div
-              className="methodology-intro__video"
-              role="img"
-              aria-label="Vista previa de una clase de idiomas de Towers"
-            >
-              <img
-                src="/images/classroom/DSC06726.webp"
-                alt=""
+            <div className="methodology-intro__video">
+              <iframe
+                className="methodology-intro__video-player"
+                src="https://www.youtube-nocookie.com/embed/EK0EqlDex5c?rel=0&modestbranding=1"
+                title="Clase de idiomas en Towers"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
               />
-              <div className="methodology-intro__video-veil" aria-hidden="true" />
-              <span className="methodology-intro__play" aria-hidden="true">
-                <Play fill="currentColor" size={30} />
-              </span>
-              <div className="methodology-intro__controls" aria-hidden="true">
-                <span className="methodology-intro__progress"><span /></span>
-                <span>5:23</span>
-                <span className="methodology-intro__duration">15:45</span>
-              </div>
             </div>
           </div>
         </section>
