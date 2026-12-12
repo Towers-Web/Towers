@@ -17,27 +17,32 @@ import Navbar from '../components/Navbar'
 const languages = [
   {
     name: 'Inglés',
-    image: '/images/languages/backgrounds/english.webp',
+    country: 'Reino Unido',
+    image: '/images/languages/backgrounds/english.png',
     testUrl: 'https://admin.towers.com.co/quiz/link/placement_test',
   },
   {
     name: 'Francés',
-    image: '/images/languages/backgrounds/french.webp',
+    country: 'Francia',
+    image: '/images/languages/backgrounds/french.png',
     testUrl: 'https://admin.towers.com.co/quiz/link/test_de_niveau',
   },
   {
     name: 'Alemán',
-    image: '/images/languages/backgrounds/german.webp',
+    country: 'Alemania',
+    image: '/images/languages/backgrounds/german.png',
     testUrl: 'https://admin.towers.com.co/quiz/link/einstufungstest',
   },
   {
     name: 'Portugués',
-    image: '/images/languages/backgrounds/portuguese.webp',
+    country: 'Brasil',
+    image: '/images/languages/backgrounds/portuguese.png',
     testUrl: 'https://admin.towers.com.co/quiz/link/teste_de_nivelamento',
   },
   {
     name: 'Italiano',
-    image: '/images/languages/backgrounds/italian.webp',
+    country: 'Italia',
+    image: '/images/languages/backgrounds/italian.png',
     testUrl: 'https://admin.towers.com.co/quiz/link/test_di_collocamento',
   },
 ]
@@ -133,16 +138,21 @@ function LevelTest() {
               Elige una opción para continuar al cuestionario correspondiente.
             </p>
             <div className="mt-9 grid grid-cols-2 justify-items-center gap-5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
-              {languages.map(({ name, image, testUrl }) => (
+              {languages.map(({ name, country, image, testUrl }) => (
                 <a
-                  className="group relative aspect-square w-full max-w-[220px] overflow-hidden rounded-full shadow-[0_10px_24px_rgb(23_35_58_/_15%)] transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-[0_18px_32px_rgb(23_35_58_/_24%)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e83e33]"
+                  className="group relative aspect-square w-full max-w-[220px] overflow-hidden rounded-full border-4 border-white shadow-[0_10px_24px_rgb(23_35_58_/_15%)] transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-[0_18px_32px_rgb(23_35_58_/_24%)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e83e33]"
                   href={testUrl}
                   key={name}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Iniciar prueba de nivel de ${name} (abre en una pestaña nueva)`}
                 >
-                  <img className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src={image} alt="" aria-hidden="true" />
+                  <img
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    src={image}
+                    alt={`Paisaje representativo de ${country}`}
+                    loading="lazy"
+                  />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#071026]/75 via-[#071026]/10 to-transparent" aria-hidden="true" />
                   <span className="absolute inset-x-2 bottom-[27%] text-2xl font-bold tracking-[-0.04em] text-white drop-shadow sm:text-3xl">
                     {name}
