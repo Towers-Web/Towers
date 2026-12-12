@@ -142,7 +142,7 @@ export async function isSiteOwner(accessToken) {
 
 export async function getHomeContent() {
   const rows = await restRequest('home_content?id=eq.home&select=content', { cache: 'no-store' })
-  if (!rows.length) throw new Error('Supabase no devolvió el registro home. Verifica que home-content-admin.sql se ejecutó y que existe la política de lectura pública.')
+  if (!rows.length) throw new Error('Supabase no devolvió el registro home. Verifica que el registro exista y que esté activa la política de lectura pública.')
   return rows[0]?.content || {}
 }
 
@@ -150,7 +150,7 @@ export async function saveHomeContent(content, accessToken) {
   const rows = await restRequest('home_content?id=eq.home', {
     method: 'PATCH', body: { content }, token: accessToken, prefer: 'return=representation',
   })
-  if (!rows.length) throw new Error('Supabase no confirmó ningún cambio. Verifica que tu cuenta aparezca en site_owners y que se ejecutó home-content-admin.sql.')
+  if (!rows.length) throw new Error('Supabase no confirmó ningún cambio. Verifica que tu cuenta aparezca en site_owners y que tenga permiso para editar la portada.')
   return rows[0].content
 }
 
