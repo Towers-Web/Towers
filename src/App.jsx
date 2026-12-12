@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import About from './pages/About'
 import Contact from './pages/Contact'
@@ -26,29 +26,33 @@ import RequireAuth from './components/RequireAuth'
 import RequireSiteOwner from './components/RequireSiteOwner'
 import DashboardLayout from './components/DashboardLayout'
 import ScrollReveal from './components/ScrollReveal'
+import { analyticsAvailable, setAnalyticsConsent, trackPage } from './lib/analytics'
 
 const COOKIE_CONSENT_KEY = 'towers-cookie-consent'
 
-function CookieConsent() {
-  const [visible, setVisible] = useState(false)
+const CONSENT_VERSION = '2026-12-11'
 
-  useEffect(() => {
-    const value = window.localStorage.getItem(COOKIE_CONSENT_KEY)
-    if (!value) setVisible(true)
-  }, [])
-
-  function saveConsent(choice) {
-    const payload = {
-      choice,
-      acceptedAt: new Date().toISOString(),
-      source: 'banner',
-      method: 'button',
-      version: '2026-11-15',
-    }
-    window.localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(payload))
-    setVisible(false)
+function readConsent() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(COOKIE_CONSENT_KEY))
+    return saved?.version === CONSENT_VERSION && ['analytics', 'essential'].includes(saved.choice)
+      ? saved.choice
+      : null
+  } catch {
+    return null
   }
+}
 
+function Analytics({ choice }) {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    setAnalyticsConsent(choice === 'analytics')
+    trackPage(pathname)
+  }, [choice, pathname])
+  return null
+}
+
+function CookieConsent({ visible, saveConsent }) {
   if (!visible) return null
 
   return (
@@ -57,15 +61,15 @@ function CookieConsent() {
         <div className="max-w-3xl text-sm leading-6 text-[#374151]">
           <p className="font-semibold text-[#111827]">Tu privacidad importa</p>
           <p>
-            Usamos cookies necesarias para el funcionamiento del sitio. También puedes aceptar cookies analíticas y de marketing si las habilitamos en el futuro. Puedes revisar nuestra <a className="font-semibold text-[#e83e33] underline underline-offset-4" href="/politica-de-cookies">política de cookies</a>.
+            Usamos cookies necesarias para el funcionamiento del sitio. Si aceptas las cookies analíticas, Google Analytics nos ayuda a saber qué páginas se consultan y cuántas solicitudes se completan. Puedes revisar nuestra <a className="font-semibold text-[#e83e33] underline underline-offset-4" href="/politica-de-cookies">política de cookies</a>.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button type="button" className="rounded-lg border border-[#dfe4ea] px-4 py-2 text-sm font-semibold text-[#111827] transition hover:border-[#e83e33] hover:text-[#e83e33]" onClick={() => saveConsent('essential')}>
             Solo esenciales
           </button>
-          <button type="button" className="rounded-lg bg-[#e83e33] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_rgb(232_62_51_/_18%)] transition hover:bg-[#cf3028]" onClick={() => saveConsent('all')}>
-            Aceptar todas
+          <button type="button" className="rounded-lg bg-[#e83e33] px-4 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_rgb(232_62_51_/_18%)] transition hover:bg-[#cf3028]" onClick={() => saveConsent('analytics')}>
+            Aceptar analíticas
           </button>
         </div>
       </div>
@@ -74,11 +78,34 @@ function CookieConsent() {
 }
 
 function App() {
+  const [choice, setChoice] = useState(readConsent)
+  const [showPreferences, setShowPreferences] = useState(false)
+
+  function saveConsent(nextChoice) {
+    setAnalyticsConsent(nextChoice === 'analytics')
+    setChoice(nextChoice)
+    setShowPreferences(false)
+    try {
+      window.localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
+        choice: nextChoice,
+        acceptedAt: new Date().toISOString(),
+        source: 'banner',
+        method: 'button',
+        version: CONSENT_VERSION,
+      }))
+    } catch {
+      // The choice still applies to this open page when storage is unavailable.
+    }
+  }
+
   return (
     <AuthProvider>
     <BrowserRouter>
       <ScrollReveal />
-      <CookieConsent />
+      <Analytics choice={choice} />
+      {analyticsAvailable && (
+        <CookieConsent visible={!choice || showPreferences} saveConsent={saveConsent} />
+      )}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/idiomas" element={<Languages />} />
@@ -98,7 +125,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/terminos-y-condiciones" element={<Legal />} />
         <Route path="/politica-de-privacidad" element={<Legal />} />
-        <Route path="/politica-de-cookies" element={<Legal />} />
+        <Route path="/politica-de-cookies" element={<Legal onCookieSettings={analyticsAvailable ? () => setShowPreferences(true) : undefined} />} />
         <Route path="/politica-de-reembolsos" element={<Legal />} />
         <Route path="/derechos-de-imagen" element={<Legal />} />
         <Route path="/cumplimiento-legal" element={<Legal />} />

@@ -87,7 +87,7 @@ const legalPages = {
   },
   'politica-de-cookies': {
     title: 'Política de cookies',
-    summary: 'Utilizamos cookies para ofrecer una mejor experiencia, mejorar la seguridad y analizar el uso del sitio. En este momento, priorizamos cookies estrictamente necesarias y, si se habilitan cookies analíticas o de marketing, se pedirá consentimiento previo.',
+    summary: 'Utilizamos cookies para ofrecer una mejor experiencia, mejorar la seguridad y analizar el uso del sitio. Cuando Google Analytics está habilitado en el sitio, las cookies analíticas requieren tu autorización.',
     sections: [
       {
         heading: '1. ¿Qué son las cookies?',
@@ -99,14 +99,14 @@ const legalPages = {
         heading: '2. Tipos de cookies que usamos',
         body: [
           'Cookies estrictamente necesarias: permiten que la web funcione correctamente y mantengan la seguridad básica del sitio.',
-          'Cookies de análisis o marketing: solo se usarán si se activa su uso y se obtiene tu consentimiento. En caso de implementarse, se ofrecerán opciones de aceptación, rechazo o configuración.',
+          'Cookies analíticas: con tu permiso, Google Analytics mide visitas a páginas públicas y solicitudes completadas. Puedes retirar ese permiso en cualquier momento.',
         ],
       },
       {
         heading: '3. Consentimiento',
         body: [
           'Las cookies estrictamente necesarias no requieren consentimiento según su finalidad esencial, pero las cookies de análisis, personalización o marketing sí requieren un consentimiento informado y revocable antes de su activación.',
-          'Puedes gestionar tus preferencias desde el banner de cookies o desde la configuración de tu navegador.',
+          'Puedes cambiar tus preferencias desde esta página y borrar cookies desde la configuración de tu navegador.',
         ],
       },
       {
@@ -215,7 +215,7 @@ const legalOrder = [
   'cumplimiento-legal',
 ]
 
-function LegalPage() {
+function LegalPage({ onCookieSettings }) {
   const location = useLocation()
   const slug = location.pathname.replace(/^\//, '') || 'terminos-y-condiciones'
   const page = legalPages[slug]
@@ -258,6 +258,12 @@ function LegalPage() {
                 </section>
               ))}
             </div>
+
+            {slug === 'politica-de-cookies' && onCookieSettings && (
+              <button type="button" className="mt-8 rounded-lg border border-[#dfe4ea] px-4 py-2 text-sm font-semibold hover:border-[#e83e33]" onClick={onCookieSettings}>
+                Configurar cookies
+              </button>
+            )}
 
             <div className="mt-10 rounded-2xl bg-[#fff8f5] p-5 text-sm leading-6 text-[#374151]">
               <strong className="block text-[#111827]">Contacto</strong>

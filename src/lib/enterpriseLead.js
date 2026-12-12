@@ -1,3 +1,5 @@
+import { trackLead } from './analytics'
+
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
@@ -17,5 +19,6 @@ export async function submitEnterpriseLead(form) {
   })
   const result = await response.json().catch(() => ({}))
   if (!response.ok) throw new Error(result.error || 'No se pudo registrar la solicitud.')
+  trackLead('empresa')
   return result
 }
