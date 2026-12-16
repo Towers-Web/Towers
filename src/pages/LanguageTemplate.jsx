@@ -170,7 +170,7 @@ function LanguageTemplate() {
     );
 
   const whatsappMessage = `Hola, quiero información sobre el curso de ${program.name}.`;
-  const whatsappUrl = `https://wa.me/573013490020?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/573242755119?text=${encodeURIComponent(whatsappMessage)}`;
   const languageTeachers = getTeachersByLanguage(language?.toLowerCase());
 
   return (

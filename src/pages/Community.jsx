@@ -56,7 +56,7 @@ function Community() {
               {communityPhotos.map(([image, alt], index) => (
                 <div className="community-photo-grid__item" key={image} style={{ '--photo-index': index }}>
                   <img
-                    src={`/images/classroom/${image}`}
+                    src={`/images/community/${image}`}
                     alt={alt}
                     loading="lazy"
                   />
