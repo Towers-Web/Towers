@@ -6,6 +6,7 @@ import { ArrowRight, Gauge } from 'lucide-react';
 import { useHomeContent } from '../../hooks/useHomeContent.jsx';
 import { getYouTubeEmbedUrl } from '../../lib/campaignVideo';
 import CampaignVideo from '../../components/CampaignVideo';
+import pais from '../../config/pais.js'
 
 function Hero() {
   const { hero } = useHomeContent();
@@ -64,9 +65,15 @@ function Hero() {
             baseVelocity={2}
           >
             <div className="inline-flex items-center gap-x-5 pr-5">
-              <span>Presencial</span>
-              <span className="text-[#183454]">·</span>
-              <span>Online</span>
+              {pais.soloOnline ? (
+                <span>Online en vivo</span>
+              ) : (
+                <>
+                  <span>Presencial</span>
+                  <span className="text-[#183454]">·</span>
+                  <span>Online</span>
+                </>
+              )}
               <span className="text-[#183454]">·</span>
               <span>Grupos semipersonalizados</span>
               <span className="text-[#183454]">·</span>

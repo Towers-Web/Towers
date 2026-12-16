@@ -1,12 +1,16 @@
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-const sessionKey = 'towers-admin-session'
+import pais from '../config/pais.js'
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
+// La URL y la clave dependen del país activo (VITE_PAIS): Colombia usa VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY,
+// Perú usa VITE_SUPABASE_URL_PE y VITE_SUPABASE_ANON_KEY_PE. Si faltan, el sitio sigue con su contenido fijo.
+const supabaseUrl = pais.supabase.url
+const supabaseAnonKey = pais.supabase.clave
+const sessionKey = pais.supabase.claveSesion
+
+export const isSupabaseConfigured = pais.supabase.configurado
 
 function requireConfig() {
   if (!isSupabaseConfigured) {
-    throw new Error('Falta configurar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en el archivo .env.local.')
+    throw new Error(`Falta configurar ${pais.supabase.variableUrl} y ${pais.supabase.variableClave} en el archivo .env.local.`)
   }
 }
 

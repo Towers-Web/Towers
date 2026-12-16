@@ -1,3 +1,5 @@
+import pais from '../config/pais.js'
+
 export const defaultHomeContent = {
   announcementText: '',
   announcementActive: false,
@@ -17,7 +19,7 @@ export const defaultHomeContent = {
   faqs: [
     { icon: 'ⓘ', question: '¿Cómo sé qué nivel de idioma tengo?', answer: 'Puedes comenzar con una prueba de nivel para identificar tu punto de partida y orientarte hacia el programa más adecuado. El proceso exacto de evaluación y entrega de resultados debe confirmarse con TOWERS.' },
     { icon: '♡', question: '¿Qué idiomas puedo estudiar en TOWERS?', answer: 'En TOWERS puedes estudiar inglés, francés, portugués y alemán. También puedes consultar con un asesor la disponibilidad del programa de italiano.' },
-    { icon: '⚷', question: '¿Qué modalidades de estudio están disponibles?', answer: 'TOWERS cuenta con opciones presencial, online e híbrida, además de programas empresariales. La disponibilidad puede variar según el idioma o programa, por lo que conviene consultar con un asesor.' },
+    { icon: '⚷', question: '¿Qué modalidades de estudio están disponibles?', answer: (pais.textos.faqModalidades || 'TOWERS cuenta con opciones presencial, online e híbrida, además de programas empresariales. La disponibilidad puede variar según el idioma o programa, por lo que conviene consultar con un asesor.') },
     { icon: '♙', question: '¿Cómo funciona la metodología de TOWERS?', answer: 'El enfoque se basa en la interacción y en el desarrollo de las cuatro habilidades: escucha, habla, lectura y escritura. Practicarás el idioma en diferentes situaciones, no solo teoría.' },
     { icon: '✎', question: '¿Cómo puedo matricularme?', answer: 'Puedes iniciar el proceso hablando con un asesor por WhatsApp. El equipo te orientará sobre el programa, modalidad, disponibilidad y proceso de matrícula. El pago se gestiona posteriormente según las opciones disponibles.' },
   ],

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useHomeContent } from '../../hooks/useHomeContent.jsx'
+import pais from '../../config/pais.js'
 
 const questions = [
   {
@@ -18,7 +19,7 @@ const questions = [
     icon: '☷',
     question: '¿Qué modalidades de estudio están disponibles?',
     answer:
-      'TOWERS cuenta con opciones presencial, online e híbrida, además de programas empresariales. La disponibilidad puede variar según el idioma o programa, por lo que conviene consultar con un asesor.',
+      (pais.textos.faqModalidades || 'TOWERS cuenta con opciones presencial, online e híbrida, además de programas empresariales. La disponibilidad puede variar según el idioma o programa, por lo que conviene consultar con un asesor.'),
   },
   {
     icon: '♙',

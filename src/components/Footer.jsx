@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { IconBrandFacebook, IconBrandInstagram, IconBrandTiktok } from '@tabler/icons-react'
 import { Link } from 'react-router-dom'
+import pais from '../config/pais.js'
 
 const quickLinks = [
   ['Inicio', '/'],
@@ -11,20 +12,16 @@ const quickLinks = [
   
 ]
 
-const legalLinks = [
-  ['Términos y condiciones', '/terminos-y-condiciones'],
-  ['Política de privacidad', '/politica-de-privacidad'],
-  ['Política de cookies', '/politica-de-cookies'],
-  ['Política de reembolsos', '/politica-de-reembolsos'],
-  ['Derechos de imagen', '/derechos-de-imagen'],
-  ['Cumplimiento legal', '/cumplimiento-legal'],
-]
+// Enlaces legales, redes, contacto y sedes salen de la configuración del país (src/config/paises).
+const legalLinks = pais.rutasLegales
 
-const socialLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com/towersidiomas', Icon: IconBrandFacebook },
-  { label: 'Instagram', href: 'https://www.instagram.com/towersidiomas/', Icon: IconBrandInstagram },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@towersidiomas', Icon: IconBrandTiktok },
-]
+const iconosRedes = {
+  facebook: IconBrandFacebook,
+  instagram: IconBrandInstagram,
+  tiktok: IconBrandTiktok,
+}
+
+const socialLinks = pais.redes.map(({ etiqueta, href, icono }) => ({ label: etiqueta, href, Icon: iconosRedes[icono] }))
 
 function Footer() {
   return (
@@ -38,11 +35,13 @@ function Footer() {
                 src="/images/brand/towers.webp"
                 alt="Towers Centro activo de idiomas"
               />
-              <img
-                className="h-auto w-[210px] shrink-0 object-contain sm:w-[190px]"
-                src="/images/brand/mineducacion-logo.png"
-                alt="Ministerio de Educación Nacional"
-              /> 
+              {pais.footer.logoMinisterio && (
+                <img
+                  className="h-auto w-[210px] shrink-0 object-contain sm:w-[190px]"
+                  src={pais.footer.logoMinisterio.src}
+                  alt={pais.footer.logoMinisterio.alt}
+                /> 
+              )}
             </div>
             
             <p className="mt-9 max-w-[440px] text-lg leading-[1.65]">
@@ -106,31 +105,17 @@ function Footer() {
               <ContactDetail
                 icon={Phone}
                 title="Teléfono"
-                lines={[
-                  
-                  { value: '+57 324 275 5119', href: 'tel:+573242755119' },
-                ]}
+                lines={pais.contacto.telefonos}
               />
               <ContactDetail
                 icon={Mail}
                 title="Correo"
-                lines={[
-                  { value: 'info@towers.edu.co', href: 'mailto:info@towers.edu.co' },
-                  {
-                    label: 'Atención académica:',
-                    value: 'academico@towers.edu.co',
-                    href: 'mailto:academico@towers.edu.co',
-                  },
-                ]}
+                lines={pais.contacto.correos}
               />
               <ContactDetail
                 icon={MapPin}
-                title="Nuestras sedes"
-                lines={[
-                  { value: 'Cúcuta – La Playa' },
-                  { value: 'Bogotá – Usaquén' },
-                  { value: 'Bogotá – Kennedy' },
-                ]}
+                title={pais.footer.tituloSedes || 'Nuestras sedes'}
+                lines={pais.footer.sedes}
               />
             </div>
           </div>

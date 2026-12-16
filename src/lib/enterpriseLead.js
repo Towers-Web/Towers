@@ -1,11 +1,14 @@
 import { trackLead } from './analytics'
+import pais from '../config/pais.js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = pais.supabase.url
+const anonKey = pais.supabase.clave
+// En Perú, mientras no exista la base de datos, los formularios avisan y no envían nada.
+const formularioNoDisponible = pais.supabase.mensajeFormularioNoDisponible
 
 export async function submitEnterpriseLead(form) {
   if (!supabaseUrl || !anonKey) {
-    throw new Error('El registro de solicitudes empresariales no está configurado. Contacta con Towers.')
+    throw new Error(formularioNoDisponible || 'El registro de solicitudes empresariales no está configurado. Contacta con Towers.')
   }
 
   const response = await fetch(`${supabaseUrl}/functions/v1/enterprise-lead`, {

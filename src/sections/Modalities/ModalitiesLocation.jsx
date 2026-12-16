@@ -1,53 +1,9 @@
 import AnimatedText from '@/components/ui/AnimatedText';
 import { MapPin } from 'lucide-react';
+import pais from '../../config/pais.js';
 
-// Cambia las rutas de images para actualizar las fotos de cada sede.
-const cities = [
-  {
-    city: 'Cúcuta',
-    sedes: [
-      {
-        id: 'cucuta',
-        name: 'Towers La Playa',
-        address: 'Av. 0 #16 90, la playa, Cúcuta, Norte de Santander',
-        phones: [{ label: 'Cel.', number: '324 275 5119' }],
-        images: ['/images/locations/cucuta.webp'],
-      },
-    ],
-  },
-  {
-    city: 'Bogotá',
-    sedes: [
-      {
-        id: 'bogota-usaquen',
-        name: 'Towers Usaquén',
-        address: 'Cl. 161 #21-92, Usaquén, Bogotá, Cundinamarca',
-        phones: [
-          { label: 'Tel.', number: '(601) 432 3390' },
-          { label: 'Cel.', number: '301 349 0020' },
-        ],
-        images: ['/images/locations/usaquen.webp'],
-      },
-      {
-        id: 'bogota-kennedy',
-        name: 'Towers Kennedy',
-        address: 'Ac. 26 Sur #71D-77, Kennedy, Bogotá',
-        phones: [
-          { label: 'Tel.', number: '(601) 529 4993' },
-          { label: 'Cel.', number: '314 235 5540' },
-        ],
-        images: ['/images/locations/kennedy.webp'],
-      },
-      {
-        id: 'bogota-engativa-titan-plaza',
-        name: 'Towers Engativá Titán Plaza',
-        address: 'Av Cl 80 #70F - 65, Bogotá',
-        phones: [],
-        images: ['/images/locations/engativa.webp'],
-      },
-    ],
-  },
-]
+// Las sedes y sus fotos vienen de la configuración del país (src/config/paises/<país>.js, campo «ciudades»).
+const cities = pais.ciudades
 
 function LocationCard({ address, images, city, name, phones }) {
   return (
@@ -113,7 +69,7 @@ function ModalitiesLocation() {
                 {city}
               </h3>
 
-              <div className={`mt-8 grid gap-12 sm:gap-8 ${city === 'Bogotá' ? 'sm:grid-cols-3' : 'sm:grid-cols-1'}`}>
+              <div className={`mt-8 grid gap-12 sm:gap-8 ${sedes.length > 1 ? 'sm:grid-cols-3' : 'sm:grid-cols-1'}`}>
                 {sedes.map((sede) => (
                   <LocationCard {...sede} city={city} key={sede.id} />
                 ))}

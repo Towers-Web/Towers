@@ -1,10 +1,13 @@
 import { trackLead } from './analytics'
+import pais from '../config/pais.js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = pais.supabase.url
+const anonKey = pais.supabase.clave
+// En Perú, mientras no exista la base de datos, los formularios avisan y no envían nada.
+const formularioNoDisponible = pais.supabase.mensajeFormularioNoDisponible
 
 export async function requestFreeClass(payload) {
-  if (!supabaseUrl || !anonKey) throw new Error('El acceso a la clase no está configurado. Contacta con Towers.')
+  if (!supabaseUrl || !anonKey) throw new Error(formularioNoDisponible || 'El acceso a la clase no está configurado. Contacta con Towers.')
   const response = await fetch(`${supabaseUrl}/functions/v1/free-class`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: anonKey, Authorization: `Bearer ${anonKey}` },
@@ -17,7 +20,7 @@ export async function requestFreeClass(payload) {
 }
 
 export async function redeemFreeClass(token) {
-  if (!supabaseUrl || !anonKey) throw new Error('El acceso a la clase no está configurado.')
+  if (!supabaseUrl || !anonKey) throw new Error(formularioNoDisponible || 'El acceso a la clase no está configurado.')
   const response = await fetch(`${supabaseUrl}/functions/v1/free-class`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: anonKey, Authorization: `Bearer ${anonKey}` },

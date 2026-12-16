@@ -1,4 +1,5 @@
 import AnimatedText from "@/components/ui/AnimatedText";
+import pais from "../../config/pais.js";
 import { ModalitiesEyebrow } from "./ModalitiesShared";
 
 function ModalitiesHeader() {
@@ -18,10 +19,7 @@ function ModalitiesHeader() {
 
             <p className="mt-5 max-w-[540px] text-[15px] leading-[1.8] text-[#49617d] sm:text-[17px]">
               <AnimatedText>
-                Puedes estudiar presencialmente en nuestra sede en Cúcuta,
-                online en vivo desde donde estés, o combinando ambas. La
-                metodología, los profesores y el enfoque de interacción se
-                mantienen igual.
+                {pais.textos.modalidadesPresencial}
               </AnimatedText>
             </p>
           </div>

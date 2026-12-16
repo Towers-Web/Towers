@@ -1,12 +1,14 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { defaultHomeContent } from '../data/homeContent'
-import { getHomeContent } from '../lib/supabase'
+import { getHomeContent, isSupabaseConfigured } from '../lib/supabase'
 
 const HomeContentContext = createContext(defaultHomeContent)
 
 export function HomeContentProvider({ children }) {
   const [content, setContent] = useState(defaultHomeContent)
   useEffect(() => {
+    // Sin Supabase del país (por ejemplo Perú, por ahora) se queda el contenido fijo.
+    if (!isSupabaseConfigured) return undefined
     let active = true
     const refresh = () => getHomeContent()
       .then((value) => {

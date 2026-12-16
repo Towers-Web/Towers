@@ -1,18 +1,8 @@
 import AnimatedText from "@/components/ui/AnimatedText";
+import pais from "../../config/pais.js";
 
-const businessPartners = [
-  {
-    name: "Convenio empresarial",
-    logo: "/images/partners/enterprise-convenio.webp",
-  },
-  { name: "Oxford University Press", logo: "/images/Logo-empresarial.png" },
-  { name: "Oxford Placement Test", logo: "/images/Logo-empresarial2.png" },
-  { name: "Addi", logo: "/images/partners/addi.webp" },
-  { name: "Sistecrédito", logo: "/images/partners/sistecredito.webp", crop: true },
-  { name: "Universidad del Sinú", logo: "/images/partners/universidad.webp", crop: true },
-  { name: "CENS", logo: "/images/partners/cens.webp", logoClassName: "h-[72px] w-[72px] object-contain" },
-  { name: "Clínica Machicado", logo: "/images/partners/clinica.svg" },
-];
+// Los aliados salen de la configuración del país (campo «aliados»). Si la lista está vacía, la sección se oculta.
+const businessPartners = pais.aliados;
 
 function PartnerMark({ partner }) {
   return partner.logo ? (
@@ -31,6 +21,8 @@ function PartnerMark({ partner }) {
 }
 
 function BusinessPartners() {
+  if (businessPartners.length === 0) return null;
+
   const carouselItems = [...businessPartners, ...businessPartners];
 
   return (

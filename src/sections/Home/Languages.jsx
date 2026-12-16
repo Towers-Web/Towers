@@ -1,7 +1,8 @@
 import AnimatedText from '@/components/ui/AnimatedText';
 import { NavLink } from 'react-router-dom';
+import pais from '../../config/pais.js';
 
-const languages = [
+const languagesBase = [
   {
     name: "Inglés",
     slug: "ingles",
@@ -38,6 +39,11 @@ const languages = [
     modalities: "MODALIDADES POR CONFIRMAR",
   },
 ];
+
+// En los países sin sede (pais.soloOnline) los programas con modalidad conocida se muestran solo online.
+const languages = pais.soloOnline
+  ? languagesBase.map((l) => (/PRESENCIAL/.test(l.modalities) ? { ...l, modalities: 'ONLINE EN VIVO' } : l))
+  : languagesBase
 
 function Languages() {
   return (
