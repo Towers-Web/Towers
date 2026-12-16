@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
+import pais from "../config/pais.js";
 import { getCampaignById, listCampaigns, saveCampaign } from "../lib/supabase";
 import { campaignImageOptions, resolveCampaignImage } from "../lib/imagePaths";
 
@@ -612,8 +613,8 @@ function CampaignBuilder() {
                   </Field>
                 ) : (
                   <>
-                  <Field className="sm:col-span-2" label="Número de WhatsApp" hint="Incluye el código del país, sin el signo +. Ejemplo para Colombia: 573001234567.">
-                    {input("whatsappNumber", { type: "tel", inputMode: "numeric", placeholder: "573001234567" })}
+                  <Field className="sm:col-span-2" label="Número de WhatsApp" hint={`Incluye el código del país, sin el signo +. ${pais.ejemplos.whatsappPanel}`}>
+                    {input("whatsappNumber", { type: "tel", inputMode: "numeric", placeholder: pais.ejemplos.whatsappPanelPlaceholder })}
                   </Field>
                   <Field
                     className="sm:col-span-2"

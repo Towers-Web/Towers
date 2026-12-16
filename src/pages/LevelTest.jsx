@@ -13,37 +13,38 @@ import {
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
+import pais, { esPorDefinir } from '../config/pais.js'
 
 const languages = [
   {
     name: 'Inglés',
     country: 'Reino Unido',
     image: '/images/languages/backgrounds/english.png',
-    testUrl: 'https://admin.towers.com.co/quiz/link/placement_test',
+    testUrl: pais.pruebaNivel.ingles,
   },
   {
     name: 'Francés',
     country: 'Francia',
     image: '/images/languages/backgrounds/french.png',
-    testUrl: 'https://admin.towers.com.co/quiz/link/test_de_niveau',
+    testUrl: pais.pruebaNivel.frances,
   },
   {
     name: 'Alemán',
     country: 'Alemania',
     image: '/images/languages/backgrounds/german.png',
-    testUrl: 'https://admin.towers.com.co/quiz/link/einstufungstest',
+    testUrl: pais.pruebaNivel.aleman,
   },
   {
     name: 'Portugués',
     country: 'Brasil',
     image: '/images/languages/backgrounds/portuguese.png',
-    testUrl: 'https://admin.towers.com.co/quiz/link/teste_de_nivelamento',
+    testUrl: pais.pruebaNivel.portugues,
   },
   {
     name: 'Italiano',
     country: 'Italia',
     image: '/images/languages/backgrounds/italian.png',
-    testUrl: 'https://admin.towers.com.co/quiz/link/test_di_collocamento',
+    testUrl: pais.pruebaNivel.italiano,
   },
 ]
 
@@ -139,6 +140,25 @@ function LevelTest() {
             </p>
             <div className="mt-9 grid grid-cols-2 justify-items-center gap-5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
               {languages.map(({ name, country, image, testUrl }) => (
+                esPorDefinir(testUrl) ? (
+                  // Sin enlace de prueba de nivel en este país: tarjeta desactivada, sin enlace roto.
+                  <div
+                    className="relative aspect-square w-full max-w-[220px] cursor-not-allowed overflow-hidden rounded-full opacity-60 shadow-[0_10px_24px_rgb(23_35_58_/_15%)]"
+                    key={name}
+                    role="link"
+                    aria-disabled="true"
+                    aria-label={`Prueba de nivel de ${name} ${testUrl}`}
+                  >
+                    <img className="absolute inset-0 h-full w-full object-cover" src={image} alt="" aria-hidden="true" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#071026]/75 via-[#071026]/10 to-transparent" aria-hidden="true" />
+                    <span className="absolute inset-x-2 bottom-[27%] text-2xl font-bold tracking-[-0.04em] text-white drop-shadow sm:text-3xl">
+                      {name}
+                    </span>
+                    <span className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#111827]">
+                      {testUrl}
+                    </span>
+                  </div>
+                ) : (
                 <a
                   className="group relative aspect-square w-full max-w-[220px] overflow-hidden rounded-full border-4 border-white shadow-[0_10px_24px_rgb(23_35_58_/_15%)] transition duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-[0_18px_32px_rgb(23_35_58_/_24%)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e83e33]"
                   href={testUrl}
@@ -162,6 +182,7 @@ function LevelTest() {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </a>
+                )
               ))}
             </div>
           </div>

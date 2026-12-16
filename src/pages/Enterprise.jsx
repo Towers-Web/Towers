@@ -19,6 +19,8 @@ import {
 } from 'lucide-react'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
+import WhatsAppLink from '../components/WhatsAppLink'
+import pais from '../config/pais.js'
 import { submitEnterpriseLead } from '../lib/enterpriseLead'
 
 const solutions = [
@@ -77,7 +79,7 @@ const benefits = [
   },
 ]
 
-const modalities = [
+const todasModalidades = [
   {
     title: 'Programas in-company',
     description: 'Clases en tus instalaciones, con contenidos y dinámicas alineadas a la cultura y objetivos de tu empresa.',
@@ -97,6 +99,9 @@ const modalities = [
     alt: 'Modalidad híbrida de aprendizaje',
   },
 ]
+// Sin sede (pais.soloOnline) solo se ofrece la modalidad online.
+const modalities = pais.soloOnline ? todasModalidades.filter(({ title }) => title === 'Corporate online') : todasModalidades
+
 
 const process = [
   {
@@ -181,7 +186,7 @@ function Enterprise() {
         consentMethod: 'checkbox',
         consentSource: '/empresas',
       })
-      setWhatsAppUrl(`https://wa.me/573242755119?text=${encodeURIComponent(message)}`)
+      setWhatsAppUrl(pais.whatsapp.url(message) || '')
       setStatus({ type: 'success', message: 'Registramos tu solicitud. También puedes enviarla por WhatsApp para conversar con nuestro equipo.' })
     } catch (error) {
       setStatus({ type: 'error', message: error.message || 'No pudimos registrar la solicitud. Inténtalo de nuevo.' })
@@ -210,7 +215,7 @@ function Enterprise() {
                 alineados a tus necesidades.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                {['In-company', 'Online / híbrido', 'Evaluación inicial', 'Horarios flexibles', 'Reportes de avance'].map((feature) => (
+                {(pais.soloOnline ? ['Online en vivo', 'Evaluación inicial', 'Horarios flexibles', 'Reportes de avance'] : ['In-company', 'Online / híbrido', 'Evaluación inicial', 'Horarios flexibles', 'Reportes de avance']).map((feature) => (
                   <span className="group inline-flex items-center gap-1.5 rounded-lg border border-[#e4e6eb] bg-white/90 px-2.5 py-1.5 text-xs font-medium text-[#4b5563] transition duration-200 hover:-translate-y-0.5 hover:border-[#f2b6af] motion-reduce:transform-none motion-reduce:transition-none" key={feature}>
                     <CheckSquare className="h-3.5 w-3.5 text-[#e83e33] transition-transform duration-200 group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true" />
                     {feature}
@@ -222,10 +227,10 @@ function Enterprise() {
                   Solicitar propuesta
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
                 </a>
-                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[#8493a8] bg-white px-5 py-3 text-sm font-semibold text-[#111827] transition hover:-translate-y-0.5 hover:border-[#111827]" href="https://wa.me/573242755119?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20formaci%C3%B3n%20de%20idiomas%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">
+                <WhatsAppLink className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[#8493a8] bg-white px-5 py-3 text-sm font-semibold text-[#111827] transition hover:-translate-y-0.5 hover:border-[#111827]" message="Hola, quiero información sobre formación de idiomas para mi empresa." target="_blank" rel="noopener noreferrer">
                   Hablar con un asesor
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
 
@@ -280,7 +285,7 @@ function Enterprise() {
           <div className="mx-auto max-w-[1320px]">
             <Eyebrow>Formatos corporativos</Eyebrow>
             <h2 className="mt-2 text-3xl font-bold tracking-[-0.045em] sm:text-4xl">Modalidades que se adaptan a tu operación</h2>
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            <div className={`mt-6 grid gap-5 ${pais.soloOnline ? 'mx-auto max-w-[420px]' : 'lg:grid-cols-3'}`}>
               {modalities.map(({ title, description, image, alt }) => (
                 <article className="group overflow-hidden rounded-2xl border border-[#e7e9ed] bg-white shadow-[0_8px_22px_rgb(23_35_58_/_6%)] transition duration-300 hover:-translate-y-1 hover:border-[#f2b6af] hover:shadow-[0_16px_30px_rgb(23_35_58_/_12%)] motion-reduce:transform-none motion-reduce:transition-none" key={title}>
                   <div className="h-40 overflow-hidden sm:h-48">
@@ -340,10 +345,10 @@ function Enterprise() {
                 <Clock3 className="h-5 w-5 text-[#e83e33]" aria-hidden="true" />
                 Te responderemos para conversar sobre tu propuesta.
               </p>
-              <a className="mt-4 flex w-fit items-center gap-2 text-sm font-semibold text-[#111827] underline underline-offset-4 hover:text-[#e83e33]" href="https://wa.me/573242755119?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20sobre%20formaci%C3%B3n%20empresarial." target="_blank" rel="noopener noreferrer">
+              <WhatsAppLink className="mt-4 flex w-fit items-center gap-2 text-sm font-semibold text-[#111827] underline underline-offset-4 hover:text-[#e83e33]" message="Hola, quiero hablar con un asesor sobre formación empresarial." target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4 text-[#e83e33]" aria-hidden="true" />
                 O habla con un asesor
-              </a>
+              </WhatsAppLink>
             </div>
 
             <form className="rounded-2xl border border-[#e7e9ed] bg-white p-5 shadow-[0_14px_32px_rgb(23_35_58_/_12%)] sm:p-7" onSubmit={handleSubmit}>
@@ -352,10 +357,10 @@ function Enterprise() {
                 <FormField label="Nombre y apellido" name="name" value={form.name} onChange={updateField} placeholder="Ej. Laura Pérez" autoComplete="name" required />
                 <FormField label="Cargo" name="role" value={form.role} onChange={updateField} placeholder="Ej. Gerente de RR. HH." required />
                 <FormField label="Correo corporativo" name="email" type="email" value={form.email} onChange={updateField} placeholder="Ej. laura@empresa.com" autoComplete="email" required />
-                <FormField label="Teléfono" name="phone" type="tel" value={form.phone} onChange={updateField} placeholder="Ej. +57 311 421-0000" autoComplete="tel" required />
+                <FormField label="Teléfono" name="phone" type="tel" value={form.phone} onChange={updateField} placeholder={pais.ejemplos.telefonoEmpresas} autoComplete="tel" required />
                 <SelectField label="Número de colaboradores" name="teamSize" value={form.teamSize} onChange={updateField} required options={['1–10', '11–25', '26–50', '51–100', 'Más de 100']} />
                 <SelectField label="Idioma de interés" name="language" value={form.language} onChange={updateField} required options={['Inglés', 'Francés', 'Alemán', 'Portugués', 'Italiano']} />
-                <SelectField label="Modalidad preferida" name="modality" value={form.modality} onChange={updateField} required options={['In-company', 'Online', 'Híbrida', 'Por definir']} />
+                <SelectField label="Modalidad preferida" name="modality" value={form.modality} onChange={updateField} required options={pais.soloOnline ? ['Online', 'Por definir'] : ['In-company', 'Online', 'Híbrida', 'Por definir']} />
                 <label className="sm:col-span-2">
                   <span className="mb-1.5 block text-sm font-semibold text-[#111827]">Objetivo o necesidad <span className="text-[#e83e33]">*</span></span>
                   <textarea className="min-h-24 w-full resize-y rounded-lg border border-[#d6dce5] px-3 py-2.5 text-sm text-[#111827] outline-none transition placeholder:text-[#9aa4b2] focus:border-[#e83e33] focus:ring-2 focus:ring-[#e83e33]/15" name="objective" value={form.objective} onChange={updateField} placeholder="Cuéntanos brevemente tus objetivos (ej. mejorar la comunicación con clientes, preparar a tu equipo para reuniones internacionales, etc.)." maxLength={1200} required />

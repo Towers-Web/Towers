@@ -1,8 +1,9 @@
 import AnimatedText from "@/components/ui/AnimatedText";
 import { Building2, Monitor, UsersRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import pais from "../../config/pais.js";
 
-const modalities = [
+const todasModalidades = [
   [
     "Presencial",
     "/images/modalities/in-person.webp",
@@ -22,6 +23,8 @@ const modalities = [
     "Combina clases presenciales y virtuales para adaptar tu aprendizaje a tus horarios y necesidades.",
   ],
 ];
+// Sin sede (pais.soloOnline) solo se ofrece la modalidad virtual.
+const modalities = pais.soloOnline ? todasModalidades.filter(([titulo]) => titulo === "Virtual") : todasModalidades;
 
 function StudyOptions() {
   return (
@@ -31,7 +34,7 @@ function StudyOptions() {
           <AnimatedText>Cómo puedes estudiar</AnimatedText>
         </h2>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+        <div className={`mt-8 grid gap-5 ${pais.soloOnline ? "mx-auto max-w-[420px]" : "lg:grid-cols-3"}`}>
           {modalities.map(([title, image, Icon, description], index) => (
             <article
               className="language-modality-card group overflow-hidden rounded-xl border border-white/40 bg-white/95 shadow-[0_10px_25px_rgb(0_0_0_/_22%)]"

@@ -21,6 +21,8 @@ import { NavLink, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import FAQ from "../sections/Home/FAQ";
+import WhatsAppLink from "../components/WhatsAppLink";
+import pais from "../config/pais.js";
 import TeacherCard from "../components/TeacherCard";
 import { getTeachersByLanguage } from "../data/teachers";
 
@@ -108,7 +110,7 @@ const methodologySteps = [
     Trophy,
   ],
 ];
-const modalities = [
+const todasModalidades = [
   [
     "Presencial",
     "/images/modalities/in-person.webp",
@@ -128,6 +130,8 @@ const modalities = [
     "Combina clases presenciales y virtuales para adaptar tu aprendizaje a tus horarios y necesidades.",
   ],
 ];
+// Sin sede (pais.soloOnline) solo se ofrece la modalidad virtual.
+const modalities = pais.soloOnline ? todasModalidades.filter(([titulo]) => titulo === "Virtual") : todasModalidades;
 const communityVideos = [
   {
     title: "Comunidad que te impulsa",
@@ -170,7 +174,6 @@ function LanguageTemplate() {
     );
 
   const whatsappMessage = `Hola, quiero información sobre el curso de ${program.name}.`;
-  const whatsappUrl = `https://wa.me/573242755119?text=${encodeURIComponent(whatsappMessage)}`;
   const languageTeachers = getTeachersByLanguage(language?.toLowerCase());
 
   return (
@@ -193,15 +196,15 @@ function LanguageTemplate() {
                 {program.intro}
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
+                <WhatsAppLink
                   className="language-action inline-flex items-center justify-center gap-3 rounded-xl bg-[#f13d35] px-6 py-4 text-base font-bold text-white shadow-[0_8px_18px_rgb(241_61_53_/_22%)]"
-                  href={whatsappUrl}
+                  message={whatsappMessage}
                   rel="noreferrer"
                   target="_blank"
                 >
                   Escríbenos por WhatsApp
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </a>
+                </WhatsAppLink>
                 <NavLink
                   className="language-action inline-flex items-center justify-center rounded-xl border-2 border-[#f13d35] px-6 py-3.5 text-base font-bold text-[#f13d35]"
                   to="/prueba-de-nivel"
@@ -355,7 +358,7 @@ function LanguageTemplate() {
             <AnimatedText>Cómo puedes estudiar</AnimatedText>
           </h2>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <div className={`mt-8 grid gap-5 ${pais.soloOnline ? "mx-auto max-w-[420px]" : "lg:grid-cols-3"}`}>
             {modalities.map(([title, image, Icon, description], index) => (
               <article
                 className="language-modality-card group overflow-hidden rounded-xl border border-white/40 bg-white/95 shadow-[0_10px_25px_rgb(0_0_0_/_22%)]"
@@ -414,7 +417,7 @@ function LanguageTemplate() {
               {languageTeachers.length > 0 ? languageTeachers.map((teacher) => (
                 <TeacherCard key={teacher.id} teacher={teacher} />
               )) : (
-                <p className="text-base leading-7 text-[#294d78]">Pronto compartiremos los perfiles de docentes de {program.name}.</p>
+                <p className="text-base leading-7 text-[#294d78]">{pais.docentes.mensajeVacio || `Pronto compartiremos los perfiles de docentes de ${program.name}.`}</p>
               )}
             </div>
           </div>

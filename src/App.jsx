@@ -20,6 +20,8 @@ import FreeClass from './pages/FreeClass'
 import FreeClassIntro from './pages/FreeClassIntro'
 import TeacherTemplate from './pages/TeacherTemplate'
 import Legal from './pages/Legal'
+import LibroReclamaciones from './pages/LibroReclamaciones'
+import pais from './config/pais.js'
 import HomeContentAdmin from './pages/HomeContentAdmin'
 import { AuthProvider } from './auth/AuthProvider'
 import RequireAuth from './components/RequireAuth'
@@ -129,6 +131,9 @@ function App() {
         <Route path="/politica-de-reembolsos" element={<Legal />} />
         <Route path="/derechos-de-imagen" element={<Legal />} />
         <Route path="/cumplimiento-legal" element={<Legal />} />
+        {pais.libroReclamaciones.habilitado && (
+          <Route path={pais.libroReclamaciones.ruta} element={<LibroReclamaciones />} />
+        )}
         <Route element={<RequireAuth><DashboardLayout /></RequireAuth>}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/portada" element={<RequireSiteOwner><HomeContentAdmin /></RequireSiteOwner>} />

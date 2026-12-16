@@ -1,4 +1,7 @@
-const teachers = [
+import pais from '../config/pais.js'
+
+// Lista completa de docentes (Colombia). En Perú los docentes están por definir y la lista queda vacía.
+const teachersColombia = [
   {
     id: 'lizeth-bridgette-ospina-rojas',
     name: 'Lizeth Bridgette Ospina Rojas',
@@ -343,6 +346,8 @@ const languageTeacherDisplayMap = {
     'ricardo-suarez-blanco',
   ],
 }
+
+const teachers = pais.docentes.mostrar ? teachersColombia : []
 
 export default teachers
 
