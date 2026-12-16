@@ -181,7 +181,7 @@ function Enterprise() {
         consentMethod: 'checkbox',
         consentSource: '/empresas',
       })
-      setWhatsAppUrl(`https://wa.me/573013490020?text=${encodeURIComponent(message)}`)
+      setWhatsAppUrl(`https://wa.me/573242755119?text=${encodeURIComponent(message)}`)
       setStatus({ type: 'success', message: 'Registramos tu solicitud. También puedes enviarla por WhatsApp para conversar con nuestro equipo.' })
     } catch (error) {
       setStatus({ type: 'error', message: error.message || 'No pudimos registrar la solicitud. Inténtalo de nuevo.' })
@@ -222,7 +222,7 @@ function Enterprise() {
                   Solicitar propuesta
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
                 </a>
-                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[#8493a8] bg-white px-5 py-3 text-sm font-semibold text-[#111827] transition hover:-translate-y-0.5 hover:border-[#111827]" href="https://wa.me/573013490020?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20formaci%C3%B3n%20de%20idiomas%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-[#8493a8] bg-white px-5 py-3 text-sm font-semibold text-[#111827] transition hover:-translate-y-0.5 hover:border-[#111827]" href="https://wa.me/573242755119?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20formaci%C3%B3n%20de%20idiomas%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">
                   Hablar con un asesor
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -340,7 +340,7 @@ function Enterprise() {
                 <Clock3 className="h-5 w-5 text-[#e83e33]" aria-hidden="true" />
                 Te responderemos para conversar sobre tu propuesta.
               </p>
-              <a className="mt-4 flex w-fit items-center gap-2 text-sm font-semibold text-[#111827] underline underline-offset-4 hover:text-[#e83e33]" href="https://wa.me/573013490020?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20sobre%20formaci%C3%B3n%20empresarial." target="_blank" rel="noopener noreferrer">
+              <a className="mt-4 flex w-fit items-center gap-2 text-sm font-semibold text-[#111827] underline underline-offset-4 hover:text-[#e83e33]" href="https://wa.me/573242755119?text=Hola%2C%20quiero%20hablar%20con%20un%20asesor%20sobre%20formaci%C3%B3n%20empresarial." target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="h-4 w-4 text-[#e83e33]" aria-hidden="true" />
                 O habla con un asesor
               </a>
