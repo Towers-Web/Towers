@@ -140,11 +140,18 @@ function ContactDetail({ icon: Icon, title, lines }) {
       </span>
       <div className="grid gap-2 pt-1 text-sm leading-[1.4]">
         <h3 className="m-0 font-semibold text-[#1d3f29]">{title}</h3>
-        {lines.map(({ label, value, href }) => (
+        {lines.map(({ label, value, href, external }) => (
           <span key={value}>
             {label && `${label} `}
             {href ? (
-              <a className="hover:text-[#E83E33]" href={href}>{value}</a>
+              <a
+                className="hover:text-[#E83E33]"
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+              >
+                {value}
+              </a>
             ) : value}
           </span>
         ))}

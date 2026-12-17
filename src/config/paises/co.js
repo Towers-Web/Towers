@@ -54,9 +54,26 @@ export default {
   footer: {
     logoMinisterio: { src: '/images/brand/mineducacion-logo.png', alt: 'Ministerio de Educación Nacional' },
     sedes: [
-      { value: 'Cúcuta – La Playa' },
-      { value: 'Bogotá – Usaquén' },
-      { value: 'Bogotá – Kennedy' },
+      {
+        value: 'Cúcuta – La Playa',
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Av. 0 #16 90, La Playa, Cúcuta, Norte de Santander')}`,
+        external: true,
+      },
+      {
+        value: 'Bogotá – Usaquén',
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Cl. 161 #21-92, Usaquén, Bogotá, Cundinamarca')}`,
+        external: true,
+      },
+      {
+        value: 'Bogotá – Kennedy',
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ac. 26 Sur #71D-77, Kennedy, Bogotá')}`,
+        external: true,
+      },
+      {
+        value: 'Bogotá – Engativá (Titán Plaza)',
+        href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Av Cl 80 #70F - 65, Bogotá')}`,
+        external: true,
+      },
     ],
   },
 
