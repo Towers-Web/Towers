@@ -34,7 +34,7 @@ function ClassExperience() {
             </article>
           ))}
         </div>
-        <div className="methodology-intro__video mt-8 h-[360px] sm:h-[480px] lg:h-[560px]">
+        <div className="methodology-intro__video mx-auto mt-8 w-full">
           <iframe
             className="methodology-intro__video-player"
             src="https://www.youtube.com/embed/EK0EqlDex5c?si=RjF06_UWaRf6l5Mr"
