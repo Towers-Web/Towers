@@ -77,7 +77,7 @@ function LanguageSlider() {
       <div className="mx-auto max-w-[1440px]">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e83e33]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#e83e33]">
               ENCUENTRA LO QUE QUIERES APRENDER
             </p>
             <h2 className="mt-3 text-4xl font-bold italic leading-none tracking-[-0.05em] sm:text-5xl lg:text-6xl">

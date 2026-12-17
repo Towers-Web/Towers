@@ -18,7 +18,7 @@ function LanguagesHero() {
     <section className="overflow-hidden bg-[#f7f4f3] px-[6%] py-14 text-[#071026] lg:px-[10%] lg:py-20">
       <div className="mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
         <div className="max-w-[590px]">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f13d35]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#f13d35]">
             IDIOMAS
           </p>
           <h1 className="mt-4 text-4xl font-bold italic leading-[1.02] tracking-[-0.05em] sm:text-5xl lg:text-6xl">

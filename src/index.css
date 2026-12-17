@@ -5,6 +5,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Todo lo que se puede pulsar muestra la mano (Tailwind 4 deja los botones con la flecha). */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select:not(:disabled),
+  input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='file']):not(:disabled),
+  input[type='file']::file-selector-button,
+  label:has(input:is([type='checkbox'], [type='radio'], [type='file']):not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -100,7 +113,6 @@ body {
 .contact-form__eyebrow {
   color: #e83e33;
   display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -163,7 +175,6 @@ body {
   border-radius: 0.7rem;
   color: #e83e33;
   display: grid;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.7rem;
   font-weight: 800;
   height: 2.25rem;
@@ -186,7 +197,6 @@ body {
 
 .contact-field > span {
   color: #627b9e;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.59rem;
   font-weight: 700;
   letter-spacing: 0.12em;

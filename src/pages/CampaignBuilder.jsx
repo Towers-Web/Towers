@@ -110,7 +110,7 @@ function SectionCard({ number, icon: Icon, title, description, children }) {
           <Icon size={19} />
         </span>
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[.15em] text-[#e83e33]">
+          <p className="text-xs font-extrabold uppercase tracking-[.15em] text-[#e83e33]">
             Paso {number}
           </p>
           <h2 className="mt-1 text-xl font-extrabold tracking-[-.02em] text-[#08244a]">
@@ -372,7 +372,7 @@ function CampaignBuilder() {
       <div className="mx-auto max-w-[1320px]">
         <header className="campaign-builder-hero flex flex-col justify-between gap-6 py-9 lg:flex-row lg:items-end">
           <div className="campaign-hero-copy">
-            <p className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[.15em] text-[#e83e33]">
+            <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.15em] text-[#e83e33]">
               <Sparkles size={13} /> Campañas Towers
             </p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-[-.05em] text-[#08244a] sm:text-5xl">
@@ -773,7 +773,7 @@ function CampaignBuilder() {
                   )}
                   {form.outcomes.some((item) => item.text.trim()) && <section className="bg-[#08244a] p-5 text-white"><p className="text-[9px] font-bold uppercase tracking-wide text-[#ffaaa4]">Al terminar</p><h4 className="mt-2 text-lg font-extrabold">Lo que podrás hacer</h4><div className="mt-3 grid gap-2">{form.outcomes.filter((item) => item.text.trim()).map((item, index) => <p key={`${item.text}-${index}`} className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[.06] p-3 text-[10px] leading-4">{item.icon === "star" ? <Star size={14} /> : item.icon === "book" ? <BookOpen size={14} /> : item.icon === "message" ? <MessageCircle size={14} /> : item.icon === "sparkles" ? <Sparkles size={14} /> : <Check size={14} />}{item.text}</p>)}</div></section>}
                   {form.methodology && <section className="bg-[#f5f7fb] p-5"><p className="text-[9px] font-bold uppercase tracking-wide text-[#e83e33]">Metodología Towers</p><h4 className="mt-2 text-lg font-extrabold text-[#101820]">Aprende haciendo</h4><p className="mt-3 text-[10px] leading-5 text-[#294d78]">{form.methodology}</p></section>}
-                  {form.curriculum.some(({ title }) => title.trim()) && <section className="p-5"><p className="text-[9px] font-bold uppercase tracking-wide text-[#e83e33]">Contenido del curso</p><h4 className="mt-2 text-lg font-extrabold text-[#101820]">Un camino claro, paso a paso</h4><div className="mt-3 grid gap-2">{form.curriculum.filter(({ title }) => title.trim()).map(({ title, description }, index) => <article key={`${title}-${index}`} className="flex gap-3 rounded-xl border border-[#e3e9ef] p-3"><span className="font-mono text-[10px] font-bold text-[#e83e33]">0{index + 1}</span><div><p className="text-[10px] font-bold text-[#08244a]">{title}</p>{description && <p className="mt-1 text-[9px] leading-4 text-[#627493]">{description}</p>}</div></article>)}</div></section>}
+                  {form.curriculum.some(({ title }) => title.trim()) && <section className="p-5"><p className="text-[9px] font-bold uppercase tracking-wide text-[#e83e33]">Contenido del curso</p><h4 className="mt-2 text-lg font-extrabold text-[#101820]">Un camino claro, paso a paso</h4><div className="mt-3 grid gap-2">{form.curriculum.filter(({ title }) => title.trim()).map(({ title, description }, index) => <article key={`${title}-${index}`} className="flex gap-3 rounded-xl border border-[#e3e9ef] p-3"><span className="text-[10px] font-bold text-[#e83e33]">0{index + 1}</span><div><p className="text-[10px] font-bold text-[#08244a]">{title}</p>{description && <p className="mt-1 text-[9px] leading-4 text-[#627493]">{description}</p>}</div></article>)}</div></section>}
                   {form.faqs.some(({ question }) => question.trim()) && <section className="bg-[#f5f7fb] p-5"><p className="text-[9px] font-bold uppercase tracking-wide text-[#e83e33]">Preguntas frecuentes</p><h4 className="mt-2 text-lg font-extrabold text-[#101820]">Resolvemos tus dudas</h4><div className="mt-3 grid gap-3">{form.faqs.filter(({ question }) => question.trim()).map(({ question, answer }, index) => <article key={`${question}-${index}`} className="rounded-xl border border-[#e3e9ef] bg-white p-3"><p className="text-[10px] font-bold text-[#08244a]">{question}</p>{answer && <p className="mt-1 text-[9px] leading-4 text-[#627493]">{answer}</p>}</article>)}</div></section>}
                   <section className="bg-[#e83e33] p-5 text-white"><p className="text-[9px] font-bold uppercase tracking-wide text-white/75">Da el siguiente paso</p><h4 className="mt-2 text-lg font-extrabold">{form.ctaHeadline || "¿Listo para el siguiente paso?"}</h4><span className="mt-4 inline-flex rounded-lg bg-white px-4 py-2.5 text-[10px] font-bold text-[#c83a2f]">{form.cta || "Hablar con un asesor"} →</span></section>
                   {(form.curriculum.length || form.faqs.length || form.outcomes.length) > 0 && (

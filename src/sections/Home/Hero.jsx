@@ -61,7 +61,7 @@ function Hero() {
             <ArrowRight className="h-4 w-4 text-[#E83E33]" aria-hidden="true" />
           </Link>
           <ScrollVelocityRow
-            className="mt-5 w-[390px] max-w-full font-mono text-sm font-bold uppercase tracking-[0.08em] text-[#C83A2F]"
+            className="mt-5 w-[390px] max-w-full text-sm font-bold uppercase tracking-[0.08em] text-[#C83A2F]"
             baseVelocity={2}
           >
             <div className="inline-flex items-center gap-x-5 pr-5">

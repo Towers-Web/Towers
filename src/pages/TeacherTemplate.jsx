@@ -63,7 +63,7 @@ function TeacherTemplate() {
         <section className="teacher-profile-story bg-white px-[6%] py-14 lg:px-[10%] lg:py-20">
           <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-14">
             <div className="teacher-profile-story__copy min-w-0">
-              <p className="font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
                 IDIOMAS
               </p>
               <h2 className="mt-1 max-w-[700px] text-4xl font-extrabold italic leading-[1.02] tracking-[-0.05em] text-black sm:text-5xl lg:text-6xl">
@@ -97,7 +97,7 @@ function TeacherTemplate() {
 
         <section className="bg-white px-[6%] py-14 lg:px-[10%] lg:py-20">
           <div className="mx-auto max-w-[920px]">
-            <p className="text-center font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
+            <p className="text-center text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
               FORMACIÓN Y CERTIFICACIONES
             </p>
             <h2 className="mt-2 text-center text-4xl font-extrabold leading-[1.05] tracking-[-0.045em] text-black sm:text-5xl">
@@ -146,7 +146,7 @@ function TeacherTemplate() {
 
         <section className="bg-[#f7f7f7] px-[6%] py-14 lg:px-[8%] lg:py-20">
           <div className="mx-auto max-w-[1440px]">
-            <p className="text-center font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
+            <p className="text-center text-xs font-extrabold uppercase tracking-[0.12em] text-[#f13d35]">
               TRAYECTORIA
             </p>
             <h2 className="mx-auto mt-2 max-w-[850px] text-center text-3xl font-extrabold italic leading-[1.02] tracking-[-0.05em] text-black sm:text-4xl lg:text-5xl">
@@ -160,10 +160,10 @@ function TeacherTemplate() {
                   style={{ animationDelay: `${index * 70}ms` }}
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className="font-mono text-xl font-extrabold text-[#9ca3af]">
+                    <span className="text-xl font-extrabold text-[#9ca3af]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    {item.period && <span className="font-mono text-xs font-bold uppercase text-[#f13d35]">{item.period}</span>}
+                    {item.period && <span className="text-xs font-bold uppercase text-[#f13d35]">{item.period}</span>}
                   </div>
                   <h3 className="mt-5 text-xl font-semibold tracking-[-0.035em] text-black">{item.title}</h3>
                   <p className="mt-1 text-sm font-semibold text-[#294d78]">{item.organization}</p>

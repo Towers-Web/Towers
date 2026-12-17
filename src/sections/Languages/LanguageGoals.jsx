@@ -41,7 +41,7 @@ function LanguageGoals() {
   return (
     <section ref={sectionRef} className="overflow-hidden bg-[#fffaf8] px-[6%] py-16 text-[#071026] lg:px-[10%] lg:py-24">
       <div className="mx-auto max-w-[1440px]">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e83e33]">
+        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#e83e33]">
           LAS PERSONAS DETRÁS DE TU APRENDIZAJE
         </p>
         <h2 className="mt-4 max-w-[1000px] text-4xl font-bold italic leading-[1.02] tracking-[-0.05em] sm:text-5xl lg:text-6xl">

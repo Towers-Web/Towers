@@ -65,7 +65,7 @@ function LanguageMethodology() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px]">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white/75">
+        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-white/75">
           EL MÉTODO TOWERS
         </p>
         <h2 className="mt-4 text-4xl font-bold italic leading-[1.02] tracking-[-0.05em] sm:text-5xl lg:text-6xl">

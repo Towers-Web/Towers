@@ -26,7 +26,7 @@ function Experience() {
   return (
     <section className="bg-white px-[4%] py-16 text-[#17233a] lg:px-[8%] lg:py-20">
       <div className="mx-auto max-w-[1200px]">
-        <p className="m-0 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#71809a]">
+        <p className="m-0 text-xs font-extrabold uppercase tracking-[0.12em] text-[#71809a]">
           FOTOS DE NUESTRA COMUNIDAD
         </p>
         <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.05em] text-[#071026] sm:text-5xl">

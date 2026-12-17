@@ -65,7 +65,7 @@ function FAQ({
         {(eyebrow || title) && (
           <div>
             {eyebrow && (
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.15em] text-[#e83e33]">
+              <p className="text-xs font-extrabold uppercase tracking-[.15em] text-[#e83e33]">
                 {eyebrow}
               </p>
             )}

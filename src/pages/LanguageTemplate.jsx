@@ -186,7 +186,7 @@ function LanguageTemplate() {
         <section className="overflow-hidden px-[6%] py-14 lg:px-[10%] lg:py-20">
           <div className="mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
             <div className="max-w-[590px]">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f13d35]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#f13d35]">
                 IDIOMAS
               </p>
               <h1 className="mt-4 text-4xl font-bold italic leading-[1.02] tracking-[-0.05em] sm:text-5xl lg:text-6xl">
@@ -264,7 +264,7 @@ function LanguageTemplate() {
         </section>
         <section className="bg-white px-[6%] py-14 lg:px-[10%] lg:py-20">
           <div className="mx-auto max-w-[1280px]">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-white/80">
               LAS PERSONAS DETRÁS DE TU APRENDIZAJE
             </p>
             <h2 className="mt-5 max-w-[1100px] text-3xl font-bold italic leading-[1.02] tracking-[-0.05em] text-[#101820] sm:text-5xl lg:text-6xl">
@@ -398,7 +398,7 @@ function LanguageTemplate() {
 
         <section className="bg-[#f7f4f3] px-[6%] py-14 lg:px-[8%] lg:py-20">
           <div className="mx-auto max-w-[1180px]">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#071026]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#071026]">
               LAS PERSONAS DETRÁS DE TU APRENDIZAJE
             </p>
             <h2 className="mt-5 max-w-[1100px] text-4xl font-bold italic leading-[1.02] tracking-[-0.05em] text-[#101820] sm:text-5xl lg:text-6xl">
@@ -425,7 +425,7 @@ function LanguageTemplate() {
         <section className="overflow-hidden bg-white px-[6%] py-14 lg:px-[8%] lg:py-20">
           <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div className="max-w-[540px]">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#f13d35]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#f13d35]">
                 IDIOMAS
               </p>
               <h2 className="mt-5 text-5xl font-bold italic leading-[1.02] tracking-[-0.05em] text-[#101820] sm:text-6xl">

@@ -29,7 +29,7 @@ function BusinessPartners() {
     <section id="towers-empresas" className="scroll-mt-24 overflow-hidden bg-white px-[6%] py-14 text-[#071026] lg:px-[10%] lg:py-20">
       <div className="mx-auto max-w-[1280px]">
         <div className="mx-auto max-w-[720px] text-center">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e83e33]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#e83e33]">
             CONVENIOS EMPRESARIALES
           </p>
           <h2 className="mt-3 text-3xl font-bold italic tracking-[-0.05em] sm:text-5xl">
