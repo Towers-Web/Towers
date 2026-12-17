@@ -11,6 +11,7 @@ import Testimonials from "../sections/Home/Testimonials";
 import HomeLocation from "../sections/Home/HomeLocation";
 import { HomeContentProvider, useHomeContent } from '../hooks/useHomeContent.jsx'
 import AnnouncementBar from '../components/AnnouncementBar'
+import AdvisorsSection from '../components/AdvisorsSection'
 
 function HomeAnnouncement() {
   const { announcementActive, announcementText } = useHomeContent()
@@ -31,6 +32,7 @@ function Home() {
         <BusinessPartners />
         <FAQ />
         <HomeLocation />
+        <AdvisorsSection />
       </main></HomeContentProvider>
       <Footer />
     </>

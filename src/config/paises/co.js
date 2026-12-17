@@ -165,6 +165,15 @@ export default {
   // Docentes (la lista vive en src/data/teachers.js)
   docentes: { mostrar: true, mensajeVacio: null },
 
+  // Asesores que se muestran en Inicio y Nosotros.
+  asesores: [
+    { nombre: 'Brayan Sarmiento', foto: '/images/asesores/brayan-sarmiento.webp' },
+    { nombre: 'Paula Maldonado', foto: '/images/asesores/paula-maldonado.webp' },
+    { nombre: 'Sharith Gómez', foto: '/images/asesores/sharith-gomez.webp' },
+    { nombre: 'Suneidy Sánchez', foto: '/images/asesores/suneidy-sanchez.webp' },
+    { nombre: 'Vanessa Parra', foto: '/images/asesores/vanessa-parra.webp' },
+  ],
+
   // Rutas legales que aparecen en el pie de página
   rutasLegales: [
     ['Términos y condiciones', '/terminos-y-condiciones'],

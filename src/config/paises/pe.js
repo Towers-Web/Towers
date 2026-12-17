@@ -88,6 +88,7 @@ export default {
 
   // Perú no tiene docentes propios: las clases las dan los docentes de Colombia, por eso se muestran los mismos.
   docentes: { mostrar: true, mensajeVacio: null },
+  asesores: [], // Los asesores son de Colombia. Con la lista vacía la sección se oculta.
 
   rutasLegales: [
     ['Términos y condiciones', '/terminos-y-condiciones'],
