@@ -22,10 +22,9 @@ export default {
 
   // Contacto
   contacto: {
-    correoGeneral: 'info@towers.edu.co',
+    correoGeneral: 'academico@towers.edu.co', // info@ no existe (22-dic-2026)
     telefonos: [{ value: '+57 324 275 5119', href: 'tel:+573242755119' }],
     correos: [
-      { value: 'info@towers.edu.co', href: 'mailto:info@towers.edu.co' },
       {
         label: 'Atención académica:',
         value: 'academico@towers.edu.co',
