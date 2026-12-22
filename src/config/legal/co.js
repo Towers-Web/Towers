@@ -1,5 +1,5 @@
 // Textos legales de Colombia: son los mismos que tenía src/pages/Legal.jsx antes de separar los países.
-// El correo sale de la configuración del país (en Colombia: info@towers.edu.co).
+// El correo sale de la configuración del país (en Colombia: academico@towers.edu.co).
 export function crearLegalColombia(pais) {
   const correo = pais.contacto.correoGeneral
 
